@@ -1,0 +1,90 @@
+<div class="container">
+  <header class="header">
+    <h1 class="title">Buscar Citas</h1>
+    <p class="subtitle">Consulte las citas médicas programadas por fecha</p>
+  </header>
+
+  <main class="main-content">
+    <div class="search-container">
+      <!-- Sección de búsqueda -->
+      <div class="search-section">
+        <div class="search-form">
+          <div class="form-group">
+            <label for="fechaBusqueda" class="form-label">
+              <span class="label-icon">📅</span>
+              Citas por:
+            </label>
+            <div class="date-input-container">
+              <input
+                type="date"
+                id="fechaBusqueda"
+                name="fechaBusqueda"
+                class="form-input date-input"
+                [(ngModel)]="parametroFecha"
+                required
+              >
+            </div>
+          </div>
+          <div class="search-buttons-container">
+            <button
+              type="button"
+              class="action-button secondary-button"
+              (click)="cancelarBusqueda()"
+            >
+              <span class="button-icon">❌</span>
+              <span class="button-text">Cancelar</span>
+            </button>
+            <button
+              type="button"
+              class="action-button primary-button"
+              (click)="buscarCitas()"
+            >
+              <span class="button-icon">🔍</span>
+              <span class="button-text">Buscar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección de resultados -->
+      <div class="results-section" *ngIf="parametroCitas && parametroCitas.length > 0">
+        <div class="table-container">
+          <table class="citas-table">
+            <thead class="table-header">
+            <tr>
+              <th class="table-th">Cédula</th>
+              <th class="table-th">Nombre Completo</th>
+              <th class="table-th">Hora</th>
+            </tr>
+            </thead>
+            <tbody class="table-body">
+            <tr class="table-row" *ngFor="let cita of parametroCitas; let i = index">
+              <td class="table-td cedula-cell">{{ cita.cedula }}</td>
+              <td class="table-td nombre-cell">{{ cita.nombres }} {{ cita.apellidos }}</td>
+              <td class="table-td hora-cell">{{ cita.hora }}</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Mensaje cuando no hay resultados -->
+      <div class="no-results" *ngIf="parametroCitas && parametroCitas.length === 0">
+        <div class="no-results-content">
+          <span class="no-results-icon">📋</span>
+          <h3 class="no-results-title">No se encontraron citas</h3>
+          <p class="no-results-message">No hay citas programadas para la fecha seleccionada.</p>
+        </div>
+      </div>
+
+      <!-- Mensaje inicial -->
+      <div class="initial-message" *ngIf="!parametroCitas">
+        <div class="initial-message-content">
+          <span class="initial-message-icon">🗓️</span>
+          <h3 class="initial-message-title">Seleccione una fecha</h3>
+          <p class="initial-message-text">Elija una fecha y haga clic en "Buscar" para ver las citas programadas.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
